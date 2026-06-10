@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>لهاجر</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose:     #C2185B;
+      --rose-soft:#F48FB1;
+      --blush:    #FFF0F5;
+      --warm:     #FFF8F0;
+      --ink:      #2C1A1A;
+      --muted:    #7A5C5C;
+      --gold:     #D4A017;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--warm);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── floating petals ── */
+    .petals {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    }
+    .petal {
+      position: absolute;
+      top: -40px;
+      font-size: 1.4rem;
+      animation: fall linear infinite;
+      opacity: 0.55;
+    }
+    @keyframes fall {
+      0%   { transform: translateY(0) rotate(0deg);   opacity: .55; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* ── hero ── */
+    .hero {
+      position: relative; z-index: 1;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      background: radial-gradient(ellipse at 60% 40%, #ffe0ec 0%, var(--warm) 65%);
+    }
+
+    .hero-name {
+      font-family: 'Amiri', serif;
+      font-size: clamp(3.5rem, 12vw, 7rem);
+      font-style: italic;
+      color: var(--rose);
+      line-height: 1;
+      letter-spacing: .02em;
+      text-shadow: 0 2px 24px rgba(194,24,91,.15);
+      animation: fadeUp .9s ease both;
+    }
+
+    .hero-tagline {
+      margin-top: 1rem;
+      font-size: clamp(1rem, 3vw, 1.3rem);
+      font-weight: 300;
+      color: var(--muted);
+      letter-spacing: .08em;
+      animation: fadeUp .9s .2s ease both;
+    }
+
+    .hero-heart {
+      margin-top: 2.5rem;
+      font-size: 3.5rem;
+      animation: pulse 1.6s ease-in-out infinite, fadeUp .9s .4s ease both;
+      display: inline-block;
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50%      { transform: scale(1.18); }
+    }
+
+    .scroll-hint {
+      position: absolute; bottom: 2rem;
+      font-size: .85rem; color: var(--muted);
+      letter-spacing: .1em;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(8px); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── sections ── */
+    section {
+      position: relative; z-index: 1;
+      padding: 5rem 1.5rem;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .divider {
+      text-align: center;
+      color: var(--rose-soft);
+      font-size: 1.8rem;
+      letter-spacing: .5rem;
+      margin-bottom: 2.5rem;
+      opacity: .7;
+    }
+
+    /* ── apology card ── */
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 8px 40px rgba(194,24,91,.08);
+      border-top: 4px solid var(--rose);
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '❝';
+      position: absolute;
+      top: -10px; right: 20px;
+      font-family: 'Amiri', serif;
+      font-size: 7rem;
+      color: var(--rose-soft);
+      opacity: .18;
+      line-height: 1;
+    }
+
+    .card p {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+      line-height: 2;
+      color: var(--ink);
+    }
+
+    .card p + p { margin-top: 1.2rem; }
+
+    /* ── noor strip ── */
+    .noor-strip {
+      text-align: center;
+      padding: 4rem 1.5rem;
+      background: linear-gradient(135deg, #ffe0ec 0%, var(--warm) 100%);
+      position: relative; z-index: 1;
+    }
+    .noor-strip .label {
+      font-size: .85rem;
+      letter-spacing: .18em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: .8rem;
+    }
+    .noor-strip .big {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      color: var(--rose);
+      font-style: italic;
+      line-height: 1.6;
+    }
+    .noor-strip .star { font-size: 2rem; margin-top: 1rem; }
+
+    /* ── promise ── */
+    .promises {
+      display: flex; flex-direction: column; gap: 1.2rem;
+      margin-top: 2rem;
+    }
+    .promise-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      background: var(--blush);
+      border-radius: 14px;
+      padding: 1rem 1.2rem;
+    }
+    .promise-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: .1rem; }
+    .promise-text {
+      font-family: 'Amiri', serif;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--ink);
+    }
+
+    /* ── closing ── */
+    .closing {
+      text-align: center;
+      padding: 5rem 1.5rem 4rem;
+      position: relative; z-index: 1;
+    }
+    .closing .name-big {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2.8rem, 9vw, 5rem);
+      color: var(--rose);
+      font-style: italic;
+    }
+    .closing .forever {
+      margin-top: 1rem;
+      font-size: 1rem;
+      color: var(--muted);
+      letter-spacing: .12em;
+    }
+    .closing .hearts {
+      margin-top: 1.5rem;
+      font-size: 2rem;
+      letter-spacing: .3rem;
+    }
+
+    /* section headers */
+    .section-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      color: var(--rose);
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .petal, .hero-heart { animation: none; }
+    }
+
+    /* ── lock screen ── */
+    #lock-screen {
+      position: fixed; inset: 0; z-index: 999;
+      background: linear-gradient(135deg, #ffe0ec 0%, #fff8f0 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+    #lock-screen .lock-icon { font-size: 3.5rem; margin-bottom: 1rem; animation: pulse 1.6s ease-in-out infinite; }
+    #lock-screen .lock-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      color: var(--rose);
+      font-style: italic;
+      margin-bottom: .5rem;
+    }
+    #lock-screen .lock-sub {
+      font-size: .95rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      letter-spacing: .05em;
+    }
+    #lock-screen input {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.1rem;
+      text-align: center;
+      padding: .75rem 1.5rem;
+      border: 2px solid var(--rose-soft);
+      border-radius: 50px;
+      outline: none;
+      background: #fff;
+      color: var(--ink);
+      width: min(280px, 90vw);
+      letter-spacing: .15em;
+      transition: border-color .3s;
+    }
+    #lock-screen input:focus { border-color: var(--rose); }
+    #lock-screen button {
+      margin-top: 1rem;
+      padding: .75rem 2.5rem;
+      background: var(--rose);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background .2s, transform .1s;
+    }
+    #lock-screen button:hover { background: #a31550; transform: scale(1.03); }
+    #lock-screen .error-msg {
+      margin-top: .8rem;
+      font-size: .9rem;
+      color: var(--rose);
+      opacity: 0;
+      transition: opacity .3s;
+      min-height: 1.2em;
+    }
+    #lock-screen .error-msg.show { opacity: 1; }
+
+    #main-content { display: none; }
+  </style>
+</head>
+<body>
+
+<!-- lock screen -->
+<div id="lock-screen">
+  <div class="lock-icon">🔒</div>
+  <div class="lock-title">هذه الصفحة لها سر</div>
+  <div class="lock-sub">أدخلي كلمة السر لتفتحي القلب 💗</div>
+  <input type="password" id="pwd-input" placeholder="كلمة السر..." />
+  <button onclick="checkPassword()">افتحي 🌹</button>
+  <div class="error-msg" id="err-msg">إنتي مش چوره حبيبت بابي 💔</div>
+</div>
+
+<!-- main content wrapper -->
+<div id="main-content">
+
+<!-- floating petals -->
+<div class="petals" id="petals"></div>
+
+<!-- hero -->
+<div class="hero">
+  <div class="hero-name">هاجر</div>
+  <div class="hero-tagline">لأجمل إنسانة في حياتي</div>
+  <div class="hero-heart">💗</div>
+  <div class="scroll-hint">↓ تابع</div>
+</div>
+
+<!-- apology -->
+<section>
+  <div class="divider">✦ ✦ ✦</div>
+  <h2 class="section-title">اعتذاري إليكِ</h2>
+  <div class="card">
+    <p>
+      هاجر… أنا عارف إن الكلام اللي قلته وجعكِ، وده كان غلط مني.
+      مش المفروض تسمعي كلام زي ده من اللي بيحبّك.
+    </p>
+    <p>
+      بعتذر منكِ بجد وبصدق، مش بس بالكلام — بالقلب كمان.
+      اتصرفت من غير ما أفكر في حجم التأثير على مشاعرك،
+      وده حاجة مش هسمح لنفسي أعملها تاني.
+    </p>
+    <p>
+      أنتِ أهم من أي كلمة اتقالت، وأنا محتاجك في حياتي
+      أكتر ما تقدري تتخيلي.
+    </p>
+  </div>
+</section>
+
+<!-- noor strip -->
+<div class="noor-strip">
+  <div class="label">اللي شايفه فيكِ</div>
+  <div class="big">
+    شايفاكِ بنتي قبل ما تكوني حبيبتي<br/>
+    — نور عينيّ —
+  </div>
+  <div class="star">✨</div>
+</div>
+
+<!-- promises -->
+<section>
+  <h2 class="section-title">وعودي ليكِ</h2>
+  <div class="promises">
+    <div class="promise-item">
+      <div class="promise-icon">🤍</div>
+      <div class="promise-text">هكون دايمًا جنبك وأفضل الإنسان اللي بتستحقيه</div>
+    </div>
+    <div class="promise-item">
+      <div class="promise-icon">🛡️</div>
+      <div class="promise-text">مش هسيب كلمة تأذيكِ تطلع مني تاني</div>
+    </div>
+    <div class="promise-item">
+      <div class="promise-icon">🌹</div>
+      <div class="promise-text">هحافظ على ابتسامتك زي ما بحافظ على نفسي</div>
+    </div>
+    <div class="promise-item">
+      <div class="promise-icon">💫</div>
+      <div class="promise-text">هاجر مش بس حبيبتي — هي نور حياتي كلها</div>
+    </div>
+  </div>
+</section>
+
+<!-- closing -->
+<div class="closing">
+  <div class="forever">إنتِ دايمًا وأبدًا</div>
+  <div class="name-big">هاجر</div>
+  <div class="hearts">💗 🌹 💗</div>
+</div>
+
+<script>
+  // password check
+  function checkPassword() {
+    const val = document.getElementById('pwd-input').value;
+    const err = document.getElementById('err-msg');
+    if (val.toLowerCase() === 'love') {
+      document.getElementById('lock-screen').style.display = 'none';
+      document.getElementById('main-content').style.display = 'block';
+      initPage();
+    } else {
+      err.classList.add('show');
+      document.getElementById('pwd-input').value = '';
+      setTimeout(() => err.classList.remove('show'), 2500);
+    }
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter') checkPassword();
+  });
+
+  function initPage() {
+  // generate petals
+  const petalsEl = document.getElementById('petals');
+  const symbols = ['🌸','🌺','💮','🌷','💕'];
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('span');
+    p.className = 'petal';
+    p.textContent = symbols[i % symbols.length];
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (6 + Math.random() * 8) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    p.style.fontSize = (.9 + Math.random() * .8) + 'rem';
+    petalsEl.appendChild(p);
+  }
+
+  // fade-in on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: .15 });
+
+  document.querySelectorAll('.card, .promise-item, .noor-strip, .closing').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity .7s ease, transform .7s ease';
+    observer.observe(el);
+  });
+  } // end initPage
+</script>
+</div> <!-- end main-content -->
+</body>
+</html>
